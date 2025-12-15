@@ -94,17 +94,17 @@ A continuación se presentan las capturas correspondientes a cada una de las pan
 ---
 
 ### Dashboard / Agenda del día
-![Dashboard](./src/screenshots/dashboard.png)
+![Dashboard](./src/screenshots/dashboard.PNG)
 
 ---
 
 ### Listado de citas
-![Listado de citas](./src/screenshots/citas.png)
+![Listado de citas](./src/screenshots/citas.PNG)
 
 ---
 
 ### Registro de paciente
-![Registro de paciente](./src/screenshots/paciente.png)
+![Registro de paciente](./src/screenshots/paciente.PNG)
 
 ---
 
