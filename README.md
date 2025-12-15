@@ -1,59 +1,114 @@
-# CitasMedicas
+# Sistema de Gestión de Citas Médicas – Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.3.
+Este repositorio contiene el desarrollo del **frontend estático** del proyecto *Sistema de Gestión de Citas Médicas*, realizado como parte de la asignatura **Desarrollo Web** de la Maestría en Ingeniería y Desarrollo de Software.
 
-## Development server
+El sistema está orientado a consultorios médicos pequeños con un solo doctor y personal de apoyo. En esta primera iteración se trabajó únicamente la **estructura visual y de navegación**, sin lógica de negocio ni conexión con backend.
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
+## Tecnologías utilizadas
+
+- Angular (componentes standalone)
+- HTML5
+- CSS3
+- Metodología BEM (Block, Element, Modifier)
+- Visual Studio Code
+
+---
+
+## Alcance de la primera iteración
+
+En esta iteración se desarrollaron únicamente las **pantallas estáticas** del sistema, enfocadas en la presentación visual, la organización del contenido y la experiencia de usuario.
+
+No se incluye lógica de negocio, validaciones ni persistencia de datos.
+
+### Pantallas desarrolladas
+
+- Login
+- Dashboard / Agenda del día
+- Listado de citas
+- Registro de paciente
+
+---
+
+## Estructura del proyecto
+
+```text
+src/
+  app/
+    ui/
+      layouts/
+        auth-layout/
+        main-layout/
+      pages/
+        login/
+        dashboard/
+        appointments-list/
+        patient-form/
+  styles.css
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+La estructura separa **layouts** y **páginas**, facilitando el mantenimiento y la escalabilidad del sistema en futuras iteraciones.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Ejecución del proyecto
 
-```bash
-ng generate component component-name
+Para ejecutar el proyecto de manera local, siga los siguientes pasos:
+
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/EfrenReyesD/SistemaGestionCitas.git
+   ```
+
+2. Acceder al directorio del proyecto:
+   ```bash
+   cd citas-medicas
+   ```
+
+3. Instalar las dependencias:
+   ```bash
+   npm install
+   ```
+
+4. Ejecutar el servidor de desarrollo:
+   ```bash
+   ng serve -o
+   ```
+
+El proyecto se abrirá automáticamente en el navegador en la siguiente dirección:
+
+```
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
+## Capturas de pantalla
 
-## Building
+A continuación se presentan las capturas correspondientes a cada una de las pantallas desarrolladas en esta primera iteración.
 
-To build the project run:
+### Login
+![Login](./src/screenshots/login.PNG)
 
-```bash
-ng build
-```
+---
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+### Dashboard / Agenda del día
+![Dashboard](./src/screenshots/dashboard.png)
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Listado de citas
+![Listado de citas](./src/screenshots/citas.png)
 
-```bash
-ng test
-```
+---
 
-## Running end-to-end tests
+### Registro de paciente
+![Registro de paciente](./src/screenshots/paciente.png)
 
-For end-to-end (e2e) testing, run:
+---
 
-```bash
-ng e2e
-```
+## Notas finales
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Este repositorio corresponde únicamente al **frontend estático** del sistema.  
+En futuras iteraciones se integrará la lógica de negocio y los servicios backend desarrollados en .NET, conforme a lo definido en las materias de Análisis y Diseño de Sistemas e Interfaces.
