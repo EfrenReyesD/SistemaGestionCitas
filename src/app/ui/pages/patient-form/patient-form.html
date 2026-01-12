@@ -1,47 +1,180 @@
 <section class="patient-form">
-    <h2 class="patient-form__title">Registro de paciente</h2>
+  <h2 class="patient-form__title">Registro de Paciente</h2>
+
+  <!-- Mensajes de estado -->
+  <div *ngIf="errorMessage" class="patient-form__message patient-form__message--error">
+    {{ errorMessage }}
+  </div>
   
-    <form class="patient-form__form">
-      <div class="patient-form__grid">
-        <div class="patient-form__field">
-          <label class="patient-form__label" for="nombre">Nombre</label>
-          <input class="patient-form__input" id="nombre" type="text" />
-        </div>
-  
-        <div class="patient-form__field">
-          <label class="patient-form__label" for="apellidos">Apellidos</label>
-          <input class="patient-form__input" id="apellidos" type="text" />
-        </div>
-  
-        <div class="patient-form__field">
-          <label class="patient-form__label" for="telefono">Teléfono</label>
-          <input class="patient-form__input" id="telefono" type="tel" />
-        </div>
-  
-        <div class="patient-form__field">
-          <label class="patient-form__label" for="correo">Correo electrónico</label>
-          <input class="patient-form__input" id="correo" type="email" />
-        </div>
-  
-        <div class="patient-form__field">
-          <label class="patient-form__label" for="fecha-nacimiento">Fecha de nacimiento</label>
-          <input class="patient-form__input" id="fecha-nacimiento" type="date" />
-        </div>
-  
-        <div class="patient-form__field patient-form__field--full">
-          <label class="patient-form__label" for="notas">Notas</label>
-          <textarea class="patient-form__textarea" id="notas" rows="3"></textarea>
+  <div *ngIf="successMessage" class="patient-form__message patient-form__message--success">
+    {{ successMessage }}
+  </div>
+
+  <form class="patient-form__form" [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+    <div class="patient-form__grid">
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="firstName">Nombre *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('firstName')"
+          id="firstName" 
+          type="text" 
+          formControlName="firstName"
+          placeholder="Ingrese el nombre"
+        />
+        <div *ngIf="getFieldError('firstName')" class="patient-form__field-error">
+          {{ getFieldError('firstName') }}
         </div>
       </div>
-  
-      <div class="patient-form__actions">
-        <button class="patient-form__button patient-form__button--primary" type="button">
-          Guardar
-        </button>
-        <button class="patient-form__button patient-form__button--secondary" type="button">
-          Cancelar
-        </button>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="lastName">Apellidos *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('lastName')"
+          id="lastName" 
+          type="text" 
+          formControlName="lastName"
+          placeholder="Ingrese los apellidos"
+        />
+        <div *ngIf="getFieldError('lastName')" class="patient-form__field-error">
+          {{ getFieldError('lastName') }}
+        </div>
       </div>
-    </form>
-  </section>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="phone">Teléfono *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('phone')"
+          id="phone" 
+          type="tel" 
+          formControlName="phone"
+          placeholder="Ej: +1 234 567 8900"
+        />
+        <div *ngIf="getFieldError('phone')" class="patient-form__field-error">
+          {{ getFieldError('phone') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="email">Correo Electrónico *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('email')"
+          id="email" 
+          type="email" 
+          formControlName="email"
+          placeholder="ejemplo@correo.com"
+        />
+        <div *ngIf="getFieldError('email')" class="patient-form__field-error">
+          {{ getFieldError('email') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="dateOfBirth">Fecha de Nacimiento *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('dateOfBirth')"
+          id="dateOfBirth" 
+          type="date" 
+          formControlName="dateOfBirth"
+        />
+        <div *ngIf="getFieldError('dateOfBirth')" class="patient-form__field-error">
+          {{ getFieldError('dateOfBirth') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field patient-form__field--full">
+        <label class="patient-form__label" for="address">Dirección *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('address')"
+          id="address" 
+          type="text" 
+          formControlName="address"
+          placeholder="Calle, número, ciudad, código postal"
+        />
+        <div *ngIf="getFieldError('address')" class="patient-form__field-error">
+          {{ getFieldError('address') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="emergencyContact">Contacto de Emergencia *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('emergencyContact')"
+          id="emergencyContact" 
+          type="text" 
+          formControlName="emergencyContact"
+          placeholder="Nombre del contacto"
+        />
+        <div *ngIf="getFieldError('emergencyContact')" class="patient-form__field-error">
+          {{ getFieldError('emergencyContact') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field">
+        <label class="patient-form__label" for="emergencyPhone">Teléfono de Emergencia *</label>
+        <input 
+          class="patient-form__input" 
+          [class.patient-form__input--error]="hasFieldError('emergencyPhone')"
+          id="emergencyPhone" 
+          type="tel" 
+          formControlName="emergencyPhone"
+          placeholder="Teléfono del contacto"
+        />
+        <div *ngIf="getFieldError('emergencyPhone')" class="patient-form__field-error">
+          {{ getFieldError('emergencyPhone') }}
+        </div>
+      </div>
+
+      <div class="patient-form__field patient-form__field--full">
+        <label class="patient-form__label" for="medicalHistory">Historia Médica</label>
+        <textarea 
+          class="patient-form__textarea" 
+          id="medicalHistory" 
+          rows="3"
+          formControlName="medicalHistory"
+          placeholder="Antecedentes médicos, alergias, medicamentos actuales... (opcional)"
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="patient-form__actions">
+      <button 
+        class="patient-form__button patient-form__button--primary" 
+        type="submit"
+        [disabled]="isLoading"
+      >
+        <span *ngIf="isLoading">Guardando...</span>
+        <span *ngIf="!isLoading"><i class="material-icons md-18">save</i> Guardar Paciente</span>
+      </button>
+      
+      <button 
+        class="patient-form__button patient-form__button--secondary" 
+        type="button"
+        (click)="resetForm()"
+        [disabled]="isLoading"
+      >
+        <i class="material-icons md-18">refresh</i> Limpiar
+      </button>
+      
+      <button 
+        class="patient-form__button patient-form__button--outline" 
+        type="button"
+        (click)="goToPatientsList()"
+        [disabled]="isLoading"
+      >
+        <i class="material-icons md-18">arrow_back</i> Volver a Lista
+      </button>
+    </div>
+
+    <div class="patient-form__note">
+      <small>Los campos marcados con (*) son obligatorios</small>
+    </div>
+  </form>
+</section>
   

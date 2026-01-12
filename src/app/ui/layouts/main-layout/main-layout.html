@@ -1,28 +1,60 @@
 <div class="main-layout">
-    <header class="main-layout__header">
-      <div class="main-layout__brand">
-        <span class="main-layout__logo">CM</span>
-        <div>
-          <div class="main-layout__title">Citas Médicas</div>
-          <div class="main-layout__subtitle">Consultorio Dr. Ejemplo</div>
-        </div>
+  <header class="main-layout__header">
+    <div class="main-layout__brand">
+      <span class="main-layout__logo">CM</span>
+      <div>
+        <div class="main-layout__title">Citas Médicas</div>
+        <div class="main-layout__subtitle">Consultorio Dr. Ejemplo</div>
       </div>
-  
-      <nav class="main-layout__nav">
-        <a routerLink="/dashboard" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
-          Dashboard
-        </a>
-        <a routerLink="/citas" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
-          Citas
-        </a>
-        <a routerLink="/paciente" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
-          Paciente
-        </a>
-      </nav>
-    </header>
-  
-    <main class="main-layout__content">
-      <router-outlet></router-outlet>
-    </main>
-  </div>
+    </div>
+
+    <nav class="main-layout__nav">
+      <a routerLink="/dashboard" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
+        Dashboard
+      </a>
+      <a routerLink="/citas" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
+        Citas
+      </a>
+      <a routerLink="/pacientes" routerLinkActive="main-layout__nav-link--active" class="main-layout__nav-link">
+        Pacientes
+      </a>
+    </nav>
+
+    <!-- User Menu -->
+    <div class="main-layout__user-menu">
+      <button 
+        class="main-layout__user-button" 
+        (click)="toggleUserMenu()"
+        *ngIf="currentUser"
+      >
+        <span class="main-layout__user-avatar">{{ currentUser.fullName.charAt(0) }}</span>
+        <div class="main-layout__user-info">
+          <div class="main-layout__user-name">{{ currentUser.fullName }}</div>
+          <div class="main-layout__user-role">{{ getRoleDisplayName(currentUser.role) }}</div>
+        </div>
+        <i class="material-icons main-layout__user-arrow">keyboard_arrow_down</i>
+      </button>
+
+      <div 
+        class="main-layout__dropdown" 
+        [class.main-layout__dropdown--visible]="showUserMenu"
+        *ngIf="currentUser"
+      >
+        <div class="main-layout__dropdown-item">
+          <strong>{{ currentUser.fullName }}</strong>
+          <small>{{ currentUser.email }}</small>
+        </div>
+        <hr class="main-layout__dropdown-divider">
+        <button class="main-layout__dropdown-button" (click)="logout()">
+          <i class="material-icons">logout</i>
+          Cerrar sesión
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout__content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
   

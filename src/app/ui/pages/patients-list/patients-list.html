@@ -1,0 +1,148 @@
+<section class="patients-list">
+  <header class="patients-list__header">
+    <h2 class="patients-list__title">Lista de Pacientes</h2>
+    <div class="patients-list__actions">
+      <a routerLink="/paciente" class="patients-list__button patients-list__button--primary">
+        <i class="material-icons md-18">add</i> Nuevo Paciente
+      </a>
+      <button class="patients-list__button patients-list__button--secondary" (click)="refresh()">
+        <i class="material-icons md-18">refresh</i> Actualizar
+      </button>
+    </div>
+  </header>
+
+  <!-- Barra de búsqueda -->
+  <div class="patients-list__search">
+    <div class="search-box">
+      <input
+        type="text"
+        class="search-box__input"
+        [(ngModel)]="searchTerm"
+        (input)="onSearch()"
+        placeholder="Buscar por nombre, email o teléfono..."
+      />
+      <button 
+        *ngIf="searchTerm" 
+        class="search-box__clear" 
+        (click)="clearSearch()"
+      >
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Estados de carga y error -->
+  <div *ngIf="isLoading" class="patients-list__loading">
+    <div class="loading-spinner"></div>
+    <p>Cargando pacientes...</p>
+  </div>
+
+  <div *ngIf="errorMessage" class="patients-list__error">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Lista de pacientes -->
+  <div *ngIf="!isLoading && !errorMessage" class="patients-list__content">
+    
+    <!-- Estadísticas -->
+    <div class="patients-list__stats">
+      <div class="stat-card">
+        <span class="stat-card__value">{{ patients.length }}</span>
+        <span class="stat-card__label">Total Pacientes</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__value">{{ filteredPatients.length }}</span>
+        <span class="stat-card__label">Resultados</span>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay pacientes -->
+    <div *ngIf="filteredPatients.length === 0 && searchTerm === ''" class="patients-list__empty">
+      <div class="empty-state">
+        <div class="empty-state__icon"><i class="material-icons" style="font-size: 4rem; opacity: 0.5;">people</i></div>
+        <h3 class="empty-state__title">No hay pacientes registrados</h3>
+        <p class="empty-state__message">Comienza agregando tu primer paciente</p>
+        <a routerLink="/paciente" class="patients-list__button patients-list__button--primary">
+          <i class="material-icons md-18">add</i> Agregar Primer Paciente
+        </a>
+      </div>
+    </div>
+
+    <!-- Mensaje cuando no hay resultados de búsqueda -->
+    <div *ngIf="filteredPatients.length === 0 && searchTerm !== ''" class="patients-list__no-results">
+      <div class="empty-state">
+        <div class="empty-state__icon"><i class="material-icons" style="font-size: 4rem; opacity: 0.5;">search</i></div>
+        <h3 class="empty-state__title">No se encontraron pacientes</h3>
+        <p class="empty-state__message">Intenta con otros términos de búsqueda</p>
+        <button class="patients-list__button patients-list__button--outline" (click)="clearSearch()">
+          Limpiar búsqueda
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabla de pacientes -->
+    <div *ngIf="filteredPatients.length > 0" class="patients-list__table-container">
+      <table class="patients-table">
+        <thead class="patients-table__header">
+          <tr>
+            <th>Paciente</th>
+            <th>Edad</th>
+            <th>Contacto</th>
+            <th>Fecha Registro</th>
+            <th>Emergencia</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="patients-table__body">
+          <tr *ngFor="let patient of filteredPatients" class="patients-table__row">
+            <td class="patients-table__cell patients-table__cell--patient">
+              <div class="patient-info">
+                <div class="patient-info__avatar">
+                  {{ patient.firstName.charAt(0) }}{{ patient.lastName.charAt(0) }}
+                </div>
+                <div class="patient-info__details">
+                  <div class="patient-info__name">
+                    {{ patient.firstName }} {{ patient.lastName }}
+                  </div>
+                  <div class="patient-info__email">{{ patient.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="patients-table__cell">
+              {{ getPatientAge(patient.dateOfBirth) }} años
+              <small class="patient-birthdate">({{ formatDate(patient.dateOfBirth) }})</small>
+            </td>
+            <td class="patients-table__cell">
+              <div class="contact-info">
+                <div class="contact-info__phone">{{ patient.phone }}</div>
+                <div class="contact-info__address">{{ patient.address }}</div>
+              </div>
+            </td>
+            <td class="patients-table__cell">
+              {{ formatDate(patient.createdAt) }}
+            </td>
+            <td class="patients-table__cell">
+              <div class="emergency-contact">
+                <div class="emergency-contact__name">{{ patient.emergencyContact }}</div>
+                <div class="emergency-contact__phone">{{ patient.emergencyPhone }}</div>
+              </div>
+            </td>
+            <td class="patients-table__cell patients-table__cell--actions">
+              <div class="action-buttons">
+                <button class="action-button action-button--view" title="Ver detalles">
+                  <i class="material-icons md-18">visibility</i>
+                </button>
+                <button class="action-button action-button--edit" title="Editar">
+                  <i class="material-icons md-18">edit</i>
+                </button>
+                <button class="action-button action-button--history" title="Historia médica">
+                  <i class="material-icons md-18">assignment</i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

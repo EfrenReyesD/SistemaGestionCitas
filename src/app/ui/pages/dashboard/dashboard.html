@@ -1,38 +1,102 @@
 <section class="dashboard">
-    <header class="dashboard__header">
-      <h2 class="dashboard__title">Resumen del día</h2>
-      <p class="dashboard__date">Martes, 15 de abril de 2025</p>
-    </header>
-  
+  <header class="dashboard__header">
+    <h2 class="dashboard__title">{{ getWelcomeMessage() }}</h2>
+    <p class="dashboard__date">{{ currentDate | date:'EEEE, d \u0027de\u0027 MMMM \u0027de\u0027 y':'es' }}</p>
+  </header>
+
+  <div *ngIf="isLoading" class="dashboard__loading">
+    <div class="loading-spinner"></div>
+    <p>Cargando datos...</p>
+  </div>
+
+  <div *ngIf="!isLoading" class="dashboard__content">
     <div class="dashboard__grid">
       <div class="dashboard__card dashboard__card--primary">
-        <div class="dashboard__card-label">Citas de hoy</div>
-        <div class="dashboard__card-value">12</div>
+        <div class="dashboard__card-icon"><i class="material-icons md-36">people</i></div>
+        <div class="dashboard__card-info">
+          <div class="dashboard__card-label">Total Pacientes</div>
+          <div class="dashboard__card-value">{{ stats.totalPatients }}</div>
+        </div>
       </div>
-      <div class="dashboard__card">
-        <div class="dashboard__card-label">Citas canceladas</div>
-        <div class="dashboard__card-value">2</div>
+      
+      <div class="dashboard__card dashboard__card--success">
+        <div class="dashboard__card-icon"><i class="material-icons md-36">today</i></div>
+        <div class="dashboard__card-info">
+          <div class="dashboard__card-label">Citas de Hoy</div>
+          <div class="dashboard__card-value">{{ stats.todayAppointments }}</div>
+        </div>
       </div>
-      <div class="dashboard__card">
-        <div class="dashboard__card-label">Nuevos pacientes</div>
-        <div class="dashboard__card-value">3</div>
+      
+      <div class="dashboard__card dashboard__card--warning">
+        <div class="dashboard__card-icon"><i class="material-icons md-36">schedule</i></div>
+        <div class="dashboard__card-info">
+          <div class="dashboard__card-label">Citas Pendientes</div>
+          <div class="dashboard__card-value">{{ stats.pendingAppointments }}</div>
+        </div>
+      </div>
+      
+      <div class="dashboard__card dashboard__card--info">
+        <div class="dashboard__card-icon"><i class="material-icons md-36">check_circle</i></div>
+        <div class="dashboard__card-info">
+          <div class="dashboard__card-label">Citas Completadas</div>
+          <div class="dashboard__card-value">{{ stats.completedAppointments }}</div>
+        </div>
       </div>
     </div>
-  
-    <div class="dashboard__content">
+
+    <div class="dashboard__panels">
       <div class="dashboard__panel dashboard__panel--wide">
-        <h3 class="dashboard__panel-title">Próximas citas</h3>
-        <ul class="dashboard__list">
-          <li class="dashboard__list-item">09:00 - Juan Pérez - Control</li>
-          <li class="dashboard__list-item">09:30 - María López - Primera vez</li>
-          <li class="dashboard__list-item">10:00 - Carlos Sánchez - Seguimiento</li>
-        </ul>
+        <h3 class="dashboard__panel-title">Citas Recientes</h3>
+        
+        <div *ngIf="recentAppointments.length === 0" class="dashboard__empty">
+          <p>No hay citas registradas</p>
+        </div>
+        
+        <div *ngIf="recentAppointments.length > 0" class="dashboard__appointments">
+          <div 
+            *ngFor="let appointment of recentAppointments" 
+            class="dashboard__appointment"
+          >
+            <div class="dashboard__appointment-info">
+              <div class="dashboard__appointment-patient">
+                <strong>{{ appointment.patientName }}</strong>
+              </div>
+              <div class="dashboard__appointment-details">
+                <span class="dashboard__appointment-date">
+                  {{ appointment.date | date:'dd/MM/yyyy':'es' }}
+                </span>
+                <span class="dashboard__appointment-time">
+                  {{ appointment.time }}
+                </span>
+                <span class="dashboard__appointment-reason">
+                  {{ appointment.reason }}
+                </span>
+              </div>
+            </div>
+            <div class="dashboard__appointment-status">
+              <span [class]="getStatusBadgeClass(appointment.status)">
+                {{ getStatusText(appointment.status) }}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
-  
+
       <aside class="dashboard__panel">
-        <h3 class="dashboard__panel-title">Notas rápidas</h3>
-        <p class="dashboard__note">Recordar revisar resultados de laboratorio de Ana Gómez.</p>
+        <h3 class="dashboard__panel-title">Acciones Rápidas</h3>
+        <div class="dashboard__quick-actions">
+          <a routerLink="/citas" class="dashboard__action-button dashboard__action-button--primary">
+            <i class="material-icons md-18">event</i> Ver Citas
+          </a>
+          <a routerLink="/pacientes" class="dashboard__action-button dashboard__action-button--secondary">
+            <i class="material-icons md-18">people</i> Ver Pacientes
+          </a>
+          <button class="dashboard__action-button dashboard__action-button--outline" (click)="loadDashboardData()">
+            <i class="material-icons md-18">refresh</i> Actualizar
+          </button>
+        </div>
       </aside>
     </div>
-  </section>
+  </div>
+</section>
   

@@ -1,114 +1,144 @@
-# Sistema de Gestión de Citas Médicas – Frontend
+# Sistema de Gestión de Citas Médicas
 
-Este repositorio contiene el desarrollo del **frontend estático** del proyecto *Sistema de Gestión de Citas Médicas*, realizado como parte de la asignatura **Desarrollo Web** de la Maestría en Ingeniería y Desarrollo de Software.
+Este repositorio contiene el desarrollo del **frontend dinámico** del proyecto *Sistema de Gestión de Citas Médicas*, realizado como parte de la asignatura **Desarrollo Web** de la Maestría en Ingeniería y Desarrollo de Software.
 
-El sistema está orientado a consultorios médicos pequeños con un solo doctor y personal de apoyo. En esta primera iteración se trabajó únicamente la **estructura visual y de navegación**, sin lógica de negocio ni conexión con backend.
-
----
-
-## Tecnologías utilizadas
-
-- Angular (componentes standalone)
-- HTML5
-- CSS3
-- Metodología BEM (Block, Element, Modifier)
-- Visual Studio Code
+El sistema está orientado a consultorios médicos pequeños con un solo doctor y personal de apoyo. Esta iteración incluye **funcionalidades dinámicas completas** con autenticación, gestión de pacientes y dashboard interactivo.
 
 ---
 
-## Alcance de la primera iteración
+## Funcionalidades Implementadas
 
-En esta iteración se desarrollaron únicamente las **pantallas estáticas** del sistema, enfocadas en la presentación visual, la organización del contenido y la experiencia de usuario.
+### Sistema de Autenticación
+- Login/logout funcional con tres roles de usuario
+- Protección de rutas con guards
+- Manejo de sesiones
 
-No se incluye lógica de negocio, validaciones ni persistencia de datos.
+### Dashboard Interactivo  
+- Estadísticas en tiempo real
+- Navegación dinámica según rol
+- Información contextual del usuario
+- Encabezado fijo (sticky)
 
-### Pantallas desarrolladas
+### Gestión de Pacientes
+- Registro completo con validaciones en tiempo real
+- Listado con búsqueda dinámica
+- Visualización detallada de información
+- Estados de carga profesionales
 
-- Login
-- Dashboard / Agenda del día
-- Listado de citas
-- Registro de paciente
+### Interfaz Moderna
+- Material Design Icons
+- Diseño responsive (móvil/desktop)
+- Estados de loading automáticos
+- Navegación fluida
 
 ---
 
-## Estructura del proyecto
+## Tecnologías Utilizadas
+
+- **Angular 21** (Framework JavaScript)
+- **TypeScript** para tipado estático
+- **RxJS** para programación reactiva
+- **Material Design Icons** para iconografía
+- **CSS Grid/Flexbox** para layouts
+- **Inter Font** (Google Fonts)
+
+---
+
+## Arquitectura del Proyecto
 
 ```text
 src/
   app/
+    data/
+      models/           # Interfaces TypeScript
+      services/         # Servicios para manejo de datos
+      guards/           # Protección de rutas
+      mock/            # Datos de prueba
     ui/
-      layouts/
-        auth-layout/
-        main-layout/
-      pages/
-        login/
-        dashboard/
-        appointments-list/
-        patient-form/
-  styles.css
+      layouts/         # Layouts de autenticación y principal
+      pages/           # Componentes de páginas
+  styles.css           # Estilos globales
 ```
-
-La estructura separa **layouts** y **páginas**, facilitando el mantenimiento y la escalabilidad del sistema en futuras iteraciones.
 
 ---
 
-## Ejecución del proyecto
+## Instalación y Ejecución
 
-Para ejecutar el proyecto de manera local, siga los siguientes pasos:
-
-1. Clonar el repositorio:
+1. **Clonar el repositorio:**
    ```bash
    git clone https://github.com/EfrenReyesD/SistemaGestionCitas.git
    ```
 
-2. Acceder al directorio del proyecto:
+2. **Acceder al directorio:**
    ```bash
-   cd citas-medicas
+   cd SistemaGestionCitas
    ```
 
-3. Instalar las dependencias:
+3. **Instalar dependencias:**
    ```bash
    npm install
    ```
 
-4. Ejecutar el servidor de desarrollo:
+4. **Ejecutar servidor de desarrollo:**
    ```bash
-   ng serve -o
+   npm start
    ```
 
-El proyecto se abrirá automáticamente en el navegador en la siguiente dirección:
-
-```
-http://localhost:4200
-```
+5. **Abrir en navegador:**
+   ```
+   http://localhost:4200
+   ```
 
 ---
 
-## Capturas de pantalla
 
-A continuación se presentan las capturas correspondientes a cada una de las pantallas desarrolladas en esta primera iteración.
+## Estado de Desarrollo
 
-### Login
+### Completado (85%)
+- Autenticación completa
+- Dashboard con estadísticas
+- Registro de pacientes
+- Listado y búsqueda de pacientes
+- Navegación responsive
+- Estados de carga
+
+### Pendiente (15%)
+- Módulo de creación de citas
+- Edición de pacientes
+- Calendario médico
+- Reportes y exportación
+
+---
+
+## Preparación para API
+
+El sistema está arquitectónicamente preparado para integración con APIs reales:
+
+- **Servicios centralizados** en `src/app/data/services/`
+- **Modelos de datos** definidos en `src/app/data/models/`
+- **Separación de responsabilidades** entre UI y lógica de datos
+- **Observables configurados** para llamadas HTTP asíncronas
+
+Los datos mock pueden ser reemplazados por llamadas HTTP sin modificar componentes UI.
+
+---
+
+## Capturas de Pantalla
+
+### Login Profesional
 ![Login](./src/screenshots/login.PNG)
 
----
-
-### Dashboard / Agenda del día
+### Dashboard Dinámico  
 ![Dashboard](./src/screenshots/dashboard.PNG)
 
----
-
-### Listado de citas
-![Listado de citas](./src/screenshots/citas.PNG)
+### Gestión de Pacientes
+![Pacientes](./src/screenshots/paciente.PNG)
 
 ---
 
-### Registro de paciente
-![Registro de paciente](./src/screenshots/paciente.PNG)
+## Notas del Desarrollo
 
----
-
-## Notas finales
-
-Este repositorio corresponde únicamente al **frontend estático** del sistema.  
-En futuras iteraciones se integrará la lógica de negocio y los servicios backend desarrollados en .NET, conforme a lo definido en las materias de Análisis y Diseño de Sistemas e Interfaces.
+- **Datos Mock**: Se utilizan datos simulados con delays para replicar comportamiento de API real
+- **Arquitectura Escalable**: Diseño modular preparado para futuras integraciones
+- **Material Design**: Iconografía profesional para mejor UX
+- **TypeScript**: Tipado estático para mayor confiabilidad del código
